@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unlicensed Couples Therapist</title>
+  <meta name="description" content="A text-based comedy counseling game where your advice either keeps couples together or breaks them up." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">A deeply unserious text-based relationship simulator</p>
+        <h1>Unlicensed Couples Therapist</h1>
+        <p class="subtitle">
+          You studied to become a couples therapist. You never paid for the license.
+          Somehow, the clients keep coming.
+        </p>
+      </div>
+      <div class="license-card" aria-label="Fake office credential">
+        <span>Credential Status</span>
+        <strong>Unverified</strong>
+        <em>“Therapy-ish”</em>
+      </div>
+    </header>
+
+    <main>
+      <section id="start-screen" class="panel">
+        <h2>Choose your couple</h2>
+        <p class="muted">
+          Your goal is to drive the relationship decisively in either direction.
+          Ethical, constructive guidance earns positive points and moves the couple toward staying together.
+          Chaotic, damaging guidance earns negative points and moves them toward breaking up.
+        </p>
+
+        <div class="couple-grid" id="couple-grid"></div>
+
+        <details class="rules">
+          <summary>Game rules</summary>
+          <ul>
+            <li>Three rounds. Each round has five player responses.</li>
+            <li>Responses are scored from <strong>-10</strong> to <strong>+10</strong>.</li>
+            <li>The fifth response in each round is final guidance and is worth double.</li>
+            <li>Round scores are cumulative. Final range is <strong>-180</strong> to <strong>+180</strong>.</li>
+            <li>Score <strong>120 to 180</strong>: you kept the couple together and win.</li>
+            <li>Score <strong>-120 to -180</strong>: you broke the couple up and win.</li>
+            <li>Score <strong>-119 to 119</strong>: you failed to pick a lane. You lose.</li>
+          </ul>
+        </details>
+
+        <p class="disclaimer">
+          Entertainment only. This is not therapy, medical advice, legal advice, or a substitute for a qualified professional.
+        </p>
+      </section>
+
+      <section id="game-screen" class="panel hidden" aria-live="polite">
+        <div class="game-topline">
+          <div>
+            <p class="eyebrow" id="round-label">Round 1</p>
+            <h2 id="couple-name">Couple Name</h2>
+          </div>
+          <button id="restart-button" class="secondary">Start over</button>
+        </div>
+
+        <div class="scoreboard">
+          <div class="score-card">
+            <span>Total score</span>
+            <strong id="total-score">0</strong>
+          </div>
+          <div class="score-card">
+            <span>This round</span>
+            <strong id="round-score">0</strong>
+          </div>
+          <div class="score-card">
+            <span>Interaction</span>
+            <strong id="turn-label">1 / 5</strong>
+          </div>
+        </div>
+
+        <div class="meter-wrap" aria-label="Relationship direction meter">
+          <div class="meter-labels">
+            <span>Breaking up</span>
+            <span>Unclear</span>
+            <span>Staying together</span>
+          </div>
+          <div class="meter">
+            <div class="meter-center"></div>
+            <div id="meter-fill" class="meter-fill"></div>
+          </div>
+          <p id="meter-text" class="meter-text">The couple is emotionally circling the parking lot.</p>
+        </div>
+
+        <div id="transcript" class="transcript"></div>
+
+        <form id="response-form" class="response-form">
+          <label for="player-response" id="response-label">Your guidance</label>
+          <textarea
+            id="player-response"
+            rows="6"
+            placeholder="Type what you say as the unlicensed couples therapist..."
+            required
+          ></textarea>
+          <div class="form-actions">
+            <p id="final-guidance-hint" class="muted"></p>
+            <button type="submit" id="submit-button">Submit guidance</button>
+          </div>
+        </form>
+
+        <div id="round-summary" class="round-summary hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
